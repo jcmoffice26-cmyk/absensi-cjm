@@ -93,7 +93,7 @@ export function createUI(api, cfg) {
     const t = REK.filter(r => telat(r.masuk.t)).length;
     $('#stat3').innerHTML = [['Total absen', REK.length], ['Tepat', REK.length - t], ['Telat', t]].map(x => `<div class="mini"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
     $('#rek').innerHTML = REK.length ? tabel(['Tanggal', 'Nama', 'Masuk', 'Pulang', 'Jarak', 'Status', 'Foto'],
-      REK.map(r => [r.tgl, esc(r.nama), jam(r.masuk.t), jam(r.pulang?.t), r.masuk.jarak + ' m', chipS(r.masuk.t), `<button data-f="${esc(r.masuk.foto)}">Lihat</button>`])) : kosong('Belum ada absen di bulan ini.');
+      REK.map(r => [r.tgl, esc(r.nama), jam(r.masuk.t), jam(r.pulang?.t), r.masuk.jarak + ' m', chipS(r.masuk.t), `<button data-f="${esc(r.masuk.foto)}">Masuk</button>${r.pulang ? ` <button data-f="${esc(r.pulang.foto)}">Pulang</button>` : ''}`])) : kosong('Belum ada absen di bulan ini.');
   };
   $('#rek').onclick = async e => {
     const f = e.target.dataset.f; if (!f) return;
