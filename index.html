@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>Absensi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-rekap" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-orang" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-akun" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-masuk" viewBox="0 0 24 24"><path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+  <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-cek" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<main id="login">
+  <div class="sambut"><small>Absensi Karyawan</small><h1 class="nm"></h1></div>
+  <form id="fLogin" class="kartu">
+    <h2>Masuk</h2>
+    <label>ID karyawan<input name="id" autocomplete="username" required></label>
+    <label>Password<input name="pw" type="password" autocomplete="current-password" required></label>
+    <button class="p">Masuk</button>
+    <p id="err" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <aside class="sidebar">
+    <div class="merek"><b class="nm"></b><small>Absensi Karyawan</small></div>
+    <nav id="menuS" class="menu" aria-label="Menu"></nav>
+    <button id="keluarS" class="keluar"><svg><use href="#i-keluar"/></svg>Keluar</button>
+  </aside>
+
+  <div class="utama">
+    <header class="atas"><b class="nm"></b><button id="keluarA" aria-label="Keluar"><svg><use href="#i-keluar"/></svg></button></header>
+
+    <section class="hal" id="hal-absen">
+      <p class="sapa" id="sapa"></p>
+      <h1>Absen hari ini</h1>
+      <div class="kartu absen">
+        <p id="tglh" class="tgl"></p>
+        <div class="jam"><span id="jh"></span><small id="js"></small></div>
+        <p class="chip" id="infoJam"></p>
+        <div class="tombolWrap">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="r0" cx="100" cy="100" r="92"/><circle id="rp" class="r1" cx="100" cy="100" r="92"/></svg>
+          <button id="btn" class="tombol" data-s="0" disabled><svg><use id="bi" href="#i-masuk"/></svg><b id="bt">Check-in</b><small id="bs"></small></button>
+        </div>
+        <div class="chips"><span class="chip ok"><svg><use href="#i-pin"/></svg>Lokasi dicatat</span><span class="chip off"><svg><use href="#i-akun"/></svg>Selfie</span></div>
+        <p id="msg" role="alert"></p>
+        <dl class="tiga"><div><dt>Masuk</dt><dd id="sM">--:--</dd></div><div><dt>Pulang</dt><dd id="sP">--:--</dd></div><div><dt>Durasi</dt><dd id="sD">0j 0m</dd></div></dl>
+      </div>
+      <h2>Riwayat terakhir</h2>
+      <div id="riw" class="kartu daftar"></div>
+    </section>
+
+    <section class="hal" id="hal-rekap" hidden>
+      <h1>Rekap</h1>
+      <div class="kartu bar"><input type="month" id="bln" aria-label="Bulan"><button id="muat" class="p">Tampilkan</button><button id="csv">Unduh CSV</button></div>
+      <div class="stat" id="stat3"></div>
+      <div id="rek" class="kartu tw"></div>
+      <h2>Belum absen</h2>
+      <div class="kartu bar"><input type="date" id="tglBelum" aria-label="Tanggal"><button id="cekBelum" class="p">Cek</button></div>
+      <div id="belum" class="kartu tw"></div>
+    </section>
+
+    <section class="hal" id="hal-tim" hidden>
+      <h1>Karyawan</h1>
+      <form id="fKar" class="kartu grid">
+        <label>ID<input name="id" pattern="[A-Za-z0-9._-]+" required></label>
+        <label>Nama lengkap<input name="nama" required></label>
+        <label>Password awal<input name="pw" minlength="6" required></label>
+        <label>Peran<select name="role"><option value="karyawan">Karyawan</option><option value="admin">Admin</option></select></label>
+        <button class="p">Tambah karyawan</button>
+      </form>
+      <h2>Daftar karyawan</h2>
+      <div id="dafKar" class="kartu daftar"></div>
+    </section>
+
+    <section class="hal" id="hal-lokasi" hidden>
+      <h1>Lokasi absen</h1>
+      <form id="fLok" class="kartu grid">
+        <label>Nama lokasi<input name="nama" placeholder="Kantor pusat" required></label>
+        <label>Latitude<input name="lat" type="number" step="any" required></label>
+        <label>Longitude<input name="lng" type="number" step="any" required></label>
+        <label>Radius (meter)<input name="radius" type="number" min="20" value="100" required></label>
+        <button type="button" id="pakaiLok">Pakai lokasi saya</button>
+        <button class="p">Simpan lokasi</button>
+      </form>
+      <h2>Daftar lokasi</h2>
+      <div id="dafLok" class="kartu daftar"></div>
+    </section>
+
+    <section class="hal" id="hal-akun" hidden>
+      <h1>Akun</h1>
+      <div class="kartu daftar"><div class="baris"><span class="av" id="avA"></span><div class="tengah"><b id="akNama"></b><small id="akInfo"></small></div></div></div>
+      <h2>Ganti password</h2>
+      <form id="fPw" class="kartu grid">
+        <label>Password lama<input name="lama" type="password" autocomplete="current-password" required></label>
+        <label>Password baru<input name="baru" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="p">Simpan password</button>
+      </form>
+    </section>
+  </div>
+  <nav id="menuB" class="bawah" aria-label="Menu"></nav>
+</div>
+
+<dialog id="cam">
+  <video autoplay playsinline muted></video>
+  <div class="row"><button id="ambil" class="p">Ambil foto</button><button id="batal">Batal</button></div>
+</dialog>
+<dialog id="lihat"><img id="lihatImg" alt="Foto selfie" style="width:100%;border-radius:12px"><form method="dialog"><button class="p" style="width:100%;margin-top:.75rem">Tutup</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+if(location.protocol==='file:')document.body.insertAdjacentHTML('afterbegin','<p style="margin:1rem;padding:1rem;background:#fbe9eb;color:#7a0c1b;border-radius:12px;position:relative;z-index:9"><b>Jangan buka file ini langsung dari folder.</b> Browser memblokir skrip kalau dibuka dengan klik dua kali. Unggah ke GitHub Pages lalu buka link https-nya.</p>');
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
