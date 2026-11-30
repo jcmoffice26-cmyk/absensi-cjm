@@ -6,11 +6,11 @@ const K = 'absensi_token';
 let token = localStorage.getItem(K) || '', ui;
 
 async function panggil(aksi, data = {}) {
-  let r;
-  try {
-    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ aksi, token, ...data }) });
-    r = await res.json();
-  } catch { throw Error('Tidak bisa terhubung ke server. Cek internet dan API_URL di config.js.'); }
+  let res, r;
+  try { res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ aksi, token, ...data }) }); }
+  catch (e) { throw Error('Gagal terhubung ke server (' + (e.message || 'tanpa keterangan') + '). Cek internet dan API_URL di config.js.'); }
+  try { r = await res.json(); }
+  catch { throw Error('Balasan server tidak dikenali (kode ' + res.status + '). Coba lagi. Kalau berulang, buka Apps Script > Executions untuk melihat errornya.'); }
   if (!r.ok) {
     if (r.sesi) { token = ''; localStorage.removeItem(K); ui.tampilLogin('Sesi habis. Silakan masuk lagi.'); }
     throw Error(r.err);
